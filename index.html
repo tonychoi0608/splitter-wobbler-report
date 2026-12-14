@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPLITTER X2 vs 워블러 피더 — 더러운 건설폐기물 100회 시뮬레이션 비교</title>
+<meta name="claude:search" content="두 선별 장비(나선축 SPLITTER X2와 워블러 피더)에 같은 종류의 더러운 건설·철거 폐기물을 100번 다른 조건으로 시뮬레이션해 끼임(정지)과 감김 횟수를 비교한 기술 보고서. 평균·편차 표, 막대 그래프, 조건별 효과, 한계 목록이 있다. 초안(DRAFT) 상태.">
+<style>
+  :root { --bg:#fff; --fg:#1d2330; --mut:#5d6677; --line:#dfe3ea; --wob:#2a7a6b; --sx:#c2552b; --soft:#f5f7fa; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#15181f; --fg:#e8ebf1; --mut:#9aa3b2; --line:#2c3240; --soft:#1d2129; --wob:#4fb8a4; --sx:#e8825a; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.65 system-ui,"Malgun Gothic",sans-serif; }
+  main { max-width:920px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:18px; margin:34px 0 8px; border-top:1px solid var(--line); padding-top:18px; }
+  .sub { color:var(--mut); margin:0 0 18px; } .tag { display:inline-block; background:var(--soft); border:1px solid var(--line); border-radius:4px; padding:1px 8px; font-size:12px; color:var(--mut); margin-right:6px; }
+  table { border-collapse:collapse; width:100%; margin:10px 0; font-size:14px; } th,td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:right; } th:first-child,td:first-child { text-align:left; }
+  th { color:var(--mut); font-weight:600; } .w { color:var(--wob); font-weight:600; } .s { color:var(--sx); font-weight:600; }
+  .box { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:12px 16px; margin:12px 0; }
+  svg text { fill:var(--fg); font-size:12px; } svg .mut { fill:var(--mut); }
+  ul { padding-left:20px; } li { margin:3px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>SPLITTER X2 vs 워블러 피더: 어느 쪽이 더 끼이는가</h1>
+<p class="sub"><span class="tag">DRAFT</span><span class="tag">시뮬레이션 100회</span><span class="tag">Isaac Sim 5.0 / PhysX (CPU) + 점착력 GPU(Warp)</span> 2026-12-11</p>
+
+<div class="box"><b>한 줄 결론 (시뮬레이션 기준, 초안):</b> 같은 종류의 더러운 투입물에서 SPLITTER X2는 50회 모두 감김이 생겼고(런당 평균 8.4회), 워블러는 50회 중 3회에서만 1번씩 생겼다. 롤/축 정지도 SPLITTER 평균 26.5회 대 워블러 2.2회(중앙값 27 대 0)다.
+워블러의 정지는 8개 런에 몰려 있고, 그중 7개는 큰 폐기물을 미리 걸러내지 않은 조건이다.</div>
+
+<h2>1. 무엇을 돌렸나</h2>
+<ul>
+<li>장비: 워블러 WF162 rev16 1안(P1S150I, 롤 6개, 유휴롤 자유) / SPLITTER X2 sag-75 나선축 8축.</li>
+<li>투입물: 암석 + 건설폐기물(모델 190종, 몸체 380개 풀) + 금속 29종 + 유연 체인(밧줄·케이블·밴드 등) + 점착 토사 입자. 장비별 용량에 맞춘 투입량(워블러 평균 18.6 t/h, SPLITTER 147 t/h).</li>
+<li>조건 100개: 장비당 50개, 균형 무작위 설계. 바꾼 요인은 투입량(×0.7/1.0/1.3), 이물질 비율(×0.5/1.0/2.0), 토사량, 점착 유무, 토크 한계, 워블러 한정으로 큰 폐기물(300 mm 초과) 사전 제거 유무.</li>
+<li>시뮬레이션 시간: 워블러 120 s, SPLITTER 80 s. 길이가 달라서 "분당" 또는 "투입 톤당"으로 정규화해 비교한다.</li>
+<li>실행: 6000 PC 한 대에서 순차 실행, 100회 모두 완료, 실패 0.</li>
+</ul>
+
+<h2>2. 장비별 결과 (런 50개씩, 평균 ± 표준편차)</h2>
+<table>
+<tr><th></th><th class="w">워블러</th><th class="s">SPLITTER</th></tr>
+<tr><td>롤/축 정지 횟수 (런당)</td><td>2.24 ± 7.83 (중앙값 0)</td><td>26.5 ± 12.9 (중앙값 27)</td></tr>
+<tr><td>강제 정지(hard) (런당)</td><td>0.68 ± 2.50</td><td>5.96 ± 3.60</td></tr>
+<tr><td>감김 (런당)</td><td>0.06 ± 0.24</td><td>8.38 ± 5.19</td></tr>
+<tr><td>정지 (분당)</td><td>1.12 ± 3.91</td><td>19.9 ± 9.7</td></tr>
+<tr><td>감김 (분당)</td><td>0.03 ± 0.12</td><td>6.29 ± 3.90</td></tr>
+<tr><td>정지 (투입 톤당)</td><td>3.07 ± 11.3</td><td>8.43 ± 4.56</td></tr>
+<tr><td>감김 (투입 톤당)</td><td>0.08 ± 0.32</td><td>2.56 ± 1.45</td></tr>
+<tr><td>정지가 0인 런</td><td>42 / 50</td><td>0 / 50</td></tr>
+<tr><td>감김이 있는 런</td><td>3 / 50</td><td>50 / 50</td></tr>
+<tr><td>강제 정지가 있는 런</td><td>4 / 50</td><td>49 / 50</td></tr>
+<tr><td>처리량 (시뮬 투입 속도)</td><td>18.6 ± 5.3 t/h</td><td>147 ± 35 t/h</td></tr>
+</table>
+
+<svg viewBox="0 0 860 190" width="100%" role="img" aria-label="분당 정지와 감김 평균 및 95% 신뢰구간">
+  <text x="0" y="16" style="font-weight:600">분당 정지 (평균, 막대 끝 선 = 95% 신뢰구간)</text>
+  <text x="0" y="52">워블러</text><rect x="70" y="38" width="22.4" height="20" fill="var(--wob)"/><line x1="70" y1="48" x2="114" y2="48" stroke="var(--fg)"/><text x="722" y="52" class="mut">1.12 (±1.09)</text>
+  <text x="0" y="86">SPLITTER</text><rect x="70" y="72" width="398" height="20" fill="var(--sx)"/><line x1="414" y1="82" x2="522" y2="82" stroke="var(--fg)"/><text x="722" y="86" class="mut">19.9 (±2.7)</text>
+  <text x="0" y="122" style="font-weight:600">분당 감김</text>
+  <text x="0" y="152">워블러</text><rect x="70" y="138" width="1" height="20" fill="var(--wob)"/><text x="722" y="152" class="mut">0.03 (±0.03)</text>
+  <text x="0" y="182">SPLITTER</text><rect x="70" y="168" width="126" height="20" fill="var(--sx)"/><line x1="174" y1="178" x2="218" y2="178" stroke="var(--fg)"/><text x="722" y="182" class="mut">6.29 (±1.08)</text>
+</svg>
+<p class="sub">막대 길이: 1회/분 = 20 px. 워블러의 정지는 분포가 매우 치우쳐서(42개 런 0, 몇 개 런 18까지) 평균의 신뢰구간이 평균보다 크다.</p>
+
+<h2>3. 조건별 효과 (분당 평균, 조건별 n은 8~25)</h2>
+<table>
+<tr><th>요인 (수준)</th><th class="w">워블러 정지/분</th><th class="w">워블러 감김/분</th><th class="s">SPLITTER 정지/분</th><th class="s">SPLITTER 감김/분</th></tr>
+<tr><td>큰 폐기물 사전 제거 안 함 / 제거(&gt;300 mm)</td><td>2.22 / 0.02</td><td>0.06 / 0</td><td colspan="2">SPLITTER는 전 런 사전 제거 없음</td></tr>
+<tr><td>점착 없음 / 있음</td><td>0.82 / 1.36</td><td>0.02 / 0.04</td><td>20.4 / 19.5</td><td>7.2 / 5.5</td></tr>
+<tr><td>이물질 ×0.5 / ×1 / ×2</td><td>1.44 / 0.06 / 1.91</td><td>0 / 0.03 / 0.06</td><td>15.9 / 20.4 / 23.6</td><td>3.0 / 5.1 / 11.0</td></tr>
+<tr><td>투입량 ×0.7 / ×1 / ×1.3</td><td>2.21 / 0 / 1.16</td><td>0.03 / 0 / 0.06</td><td>20.2 / 17.0 / 22.7</td><td>7.7 / 4.8 / 6.3</td></tr>
+<tr><td>토사량 0 / 0.5 / 1.0 (기준 대비)</td><td>0 / 0.62 / 2.05</td><td>0.06 / 0.05 / 0</td><td>20.2 / 22.0 / 17.8</td><td>5.1 / 7.1 / 5.9</td></tr>
+<tr><td>토크 한계: 워블러 240 / 400 N·m, SPLITTER 1000 / 2500 N·m</td><td>1.24 / 1.00</td><td>0.04 / 0.02</td><td>27.2 / 12.6</td><td>5.6 / 7.0</td></tr>
+</table>
+<ul>
+<li>워블러: 정지의 대부분은 큰 폐기물을 미리 거르지 않았을 때 나왔다(2.22 → 0.02/분). 점착과 토사량이 많을수록 늘어나는 경향이 있다(토사 0 → 0, 1.0 → 2.05/분).</li>
+<li>SPLITTER: 이물질이 많을수록 감김이 크게 는다(×0.5 → ×2: 3.0 → 11.0/분). 토크 한계를 2500 N·m로 올리면 정지는 절반(27 → 13/분)으로 줄지만 감김은 오히려 늘어난다(5.6 → 7.0/분).</li>
+<li>원인 분류(blame, 전 런 합): 워블러 112건 중 암석 78(70%). SPLITTER 1,327건 중 폐기물 424 / 금속 370 / 유연 체인 352(각 약 30%), 암석 97(7%).</li>
+</ul>
+
+<h2>4. 한계 (읽을 때 꼭 볼 것)</h2>
+<ul>
+<li><b>시뮬레이션이지 실측이 아님.</b> 강체 모델이고, 점착 토사의 점착력·부착력은 가정값(ASSUMED)이다. 현장 검증 전에는 순위와 경향만 본다. 절대 횟수는 쓰지 않는다.</li>
+<li><b>투입 크기를 워블러에 맞춰 줄이지 않았다.</b> 같은 조각 크기가 워블러에는 상대적으로 크다. 이 점은 워블러에 불리한 쪽이다.</li>
+<li><b>호퍼 막힘은 이 집계에 없다.</b> 여기서 센 것은 롤·축의 정지와 감김뿐이다. 앞선 12-07 비교(4런)에서는 워블러에서 호퍼 쪽에 폐기물이 쌓여 막히는 현상이 있었다. 이번 100런의 호퍼 잔류량 분석은 PENDING.</li>
+<li><b>유연 체인(밧줄·케이블)이 워블러 호퍼에 머문 경우가 많았다.</b> 워블러의 "감김 거의 없음"은 약한 증거다.</li>
+<li><b>조건별 표본이 작다</b>(수준당 8~25). 요인이 일부 섞여 있고 검정은 하지 않았다. 표의 숫자는 경향이다.</li>
+<li><b>토사 입자 수가 장비마다 다르다</b>(워블러 30,000개 풀이 점착 런에서 바닥난 경우가 있다, SPLITTER 6,000개).</li>
+<li>같은 조건의 반복(시드 변화)은 없다. 각 조건은 한 번만 돌렸다.</li>
+</ul>
+
+<h2>5. 상태</h2>
+<p><b>DRAFT.</b> 시뮬레이션 기준 비교이며 설계 결정(구매·제작)의 근거로는 아직 쓰지 않는다. 미확인: 호퍼 잔류량, 크기 보정, 점착 모델 실측 보정.</p>
+</main>
+</body>
+</html>
